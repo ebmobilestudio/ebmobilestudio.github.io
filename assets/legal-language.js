@@ -30,5 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
       try { localStorage.setItem('ebmobile-language', language); } catch { /* Storage is optional. */ }
     });
   });
-  setLanguage(siteLanguage);
+  const linkedTarget = document.getElementById(window.location.hash.slice(1));
+  const linkedLanguage = linkedTarget?.closest('[data-language]')?.dataset.language;
+  setLanguage(linkedLanguage || siteLanguage);
+  if (linkedLanguage) linkedTarget.scrollIntoView();
 });
